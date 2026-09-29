@@ -1,0 +1,46 @@
+stages:
+  - test
+  - build
+
+# -------------------------
+# Backend
+# -------------------------
+
+backend_test:
+  stage: test
+  image: python:3.11
+
+  rules:
+    - changes:
+        - backend/**
+        - .gitlab-ci.yml
+
+  before_script:
+    - cd backend
+    - pip install -r requirements.txt
+
+  script:
+    - python -m pytest tests/ -v --tb=short
+    - python -c "from app.models import DaySchedule; from app.solver import solve_schedule; from app.main import app; print('All imports OK')"
+
+
+# -------------------------
+# Frontend
+# -------------------------
+
+frontend_build:
+  stage: build
+  image: node:22
+
+  rules:
+    - changes:
+        - frontend/**
+        - .gitlab-ci.yml
+
+  before_script:
+    - cd frontend
+    - npm ci
+
+  script:
+    - npx ng build --configuration development
+    - npx ng build --configuration production
