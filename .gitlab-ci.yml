@@ -1,31 +1,62 @@
 stages:
   - test
   - build
+  - deploy
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Backend — Python / FastAPI / pytest
+# ─────────────────────────────────────────────────────────────────────────────
 backend_test:
   stage: test
   image: python:3.13
-
   before_script:
     - cd backend
     - pip install -r requirements.txt
-
   script:
     - python -m pytest tests/ -v --tb=short
     - python -m compileall .
+  only:
+    changes:
+      - backend/**/*
+      - .gitlab-ci.yml
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Frontend — Angular build
+# ─────────────────────────────────────────────────────────────────────────────
 frontend_build:
   stage: build
   image: node:22
-
   before_script:
     - cd frontend
     - npm ci
-
   script:
-    - npx ng build --configuration production
-
+    - npx ng build --configuration production --base-href /flowday/
   artifacts:
     paths:
-      - frontend/dist/
-    expire_in: 1 day
+      - frontend/dist/flowday/browser/
+    expire_in: 1 hour
+  only:
+    changes:
+      - frontend/**/*
+      - .gitlab-ci.yml
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GitLab Pages — copies Angular build output to public/
+# Must be named "pages" for GitLab to serve it
+# URL: https://intern-b1-2026.prismatica.in/flowday/
+# ─────────────────────────────────────────────────────────────────────────────
+pages:
+  stage: deploy
+  image: node:22
+  before_script:
+    - cd frontend
+    - npm ci
+  script:
+    - npx ng build --configuration production --base-href /flowday/
+    - mkdir -p ../public
+    - cp -r dist/flowday/browser/* ../public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - master
