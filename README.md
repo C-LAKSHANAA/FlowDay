@@ -2,6 +2,9 @@
 
 An intelligent daily scheduling assistant that automatically places your tasks around fixed commitments, adapts in real time when things run late, and learns from how long tasks actually take.
 
+🌐 **Live App:** [https://c-lakshanaa.github.io/FlowDay/](https://c-lakshanaa.github.io/FlowDay/)
+🔧 **Backend API:** [https://flowday-mhkf.onrender.com/docs](https://flowday-mhkf.onrender.com/docs)
+
 ---
 
 ## What It Does

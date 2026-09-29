@@ -4,6 +4,9 @@
 
 > **Last updated:** September 29, 2026. Reflects the complete FlowDay codebase including all sprint updates: Groq LLM integration, deadline warning system, backlog scheduling, date validation, mini calendar sidebar, localStorage persistence, and high-priority enforcement.
 
+🌐 **Live App:** [https://c-lakshanaa.github.io/FlowDay/](https://c-lakshanaa.github.io/FlowDay/)
+🔧 **Backend API:** [https://flowday-mhkf.onrender.com/docs](https://flowday-mhkf.onrender.com/docs)
+
 ---
 
 ## Table of Contents
