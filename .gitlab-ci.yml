@@ -1,0 +1,72 @@
+# .gitlab-ci.yml
+#
+# Custom CI pipeline for FlowDay — replaces GitLab Auto DevOps.
+#
+# Auto DevOps fails because it runs Herokuish from the repo root, but
+# requirements.txt lives in backend/ and package.json lives in frontend/.
+# Herokuish cannot detect the buildpack → "Unable to select a buildpack".
+#
+# This file gives GitLab explicit instructions that match the GitHub Actions
+# workflows in .github/workflows/.
+
+stages:
+  - test
+  - build
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Backend — Python / FastAPI / pytest
+# ─────────────────────────────────────────────────────────────────────────────
+backend:test:
+  stage: test
+  image: python:3.11-slim
+  # Run all commands from the backend sub-directory
+  before_script:
+    - cd backend
+    - pip install --quiet -r requirements.txt
+  script:
+    - python -m pytest tests/ -v --tb=short
+    - python -c "from app.models import DaySchedule; from app.solver import solve_schedule; from app.main import app; print('All imports OK')"
+  # Cache pip downloads between runs
+  cache:
+    key: pip-$CI_COMMIT_REF_SLUG
+    paths:
+      - backend/.cache/pip
+  variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/backend/.cache/pip"
+  # Only trigger when backend files change (mirrors GitHub Actions path filter)
+  only:
+    changes:
+      - backend/**/*
+      - .gitlab-ci.yml
+    refs:
+      - main
+      - develop
+      - merge_requests
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Frontend — Angular / Node
+# ─────────────────────────────────────────────────────────────────────────────
+frontend:build:
+  stage: build
+  image: node:22-slim
+  # Run all commands from the frontend sub-directory
+  before_script:
+    - cd frontend
+    - npm ci --quiet
+  script:
+    - npx ng build --configuration development
+    - npx ng build --configuration production
+  # Cache node_modules between runs
+  cache:
+    key: npm-$CI_COMMIT_REF_SLUG
+    paths:
+      - frontend/node_modules/
+  # Only trigger when frontend files change (mirrors GitHub Actions path filter)
+  only:
+    changes:
+      - frontend/**/*
+      - .gitlab-ci.yml
+    refs:
+      - main
+      - develop
+      - merge_requests
