@@ -1,0 +1,318 @@
+/* ── Task Editor Shell (Matte Beige & Brown Theme) ───────────────────── */
+.task-editor {
+  background: #fdfbf7;
+  border: 1px solid #e5dcce;
+  border-radius: 14px;
+  padding: 18px 20px;
+  width: 370px;
+  max-width: 92vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  box-shadow: 0 16px 45px rgba(60, 46, 38, 0.16);
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #3c2e28;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.editor-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+.editor-header strong {
+  flex: 1;
+  font-size: 1rem;
+  color: #3c2e28;
+  font-weight: 800;
+}
+.editor-day {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #795548;
+  background: #efe9df;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.editor-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #a1887f;
+  padding: 2px 6px;
+  line-height: 1;
+}
+.editor-close:hover { color: #3c2e28; }
+
+/* ── Scrollable Body ────────────────────────────────── */
+.editor-body {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+  margin-bottom: 10px;
+}
+.editor-body::-webkit-scrollbar {
+  width: 5px;
+}
+.editor-body::-webkit-scrollbar-thumb {
+  background: #d7ccc8;
+  border-radius: 3px;
+}
+
+/* ── NL Parse Section ──────────────────────────────── */
+.parse-section {
+  background: #f5efe6;
+  border: 1px solid #e2d8cc;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.parse-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #795548;
+  margin-bottom: 6px;
+}
+.parse-row {
+  display: flex;
+  gap: 6px;
+}
+.parse-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #d7ccc8;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: #ffffff;
+  color: #3c2e28;
+}
+.parse-input:focus {
+  outline: none;
+  border-color: #8d6e63;
+  box-shadow: 0 0 0 2px rgba(141, 110, 99, 0.15);
+}
+.btn-parse {
+  padding: 6px 12px;
+  background: #6d4c41;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+.btn-parse:hover:not(:disabled) { background: #4e342e; }
+.btn-parse:disabled { background: #bcaaa4; cursor: not-allowed; }
+.parse-hint {
+  font-size: 0.68rem;
+  color: #8d6e63;
+  margin-top: 5px;
+}
+
+.divider {
+  height: 1px;
+  background: #e7dfd5;
+  margin: 10px 0 14px;
+}
+
+/* ── Form Fields ────────────────────────────────────── */
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.field-row label {
+  width: 110px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5d4037;
+  flex-shrink: 0;
+}
+.unit { font-size: 0.68rem; color: #a1887f; font-weight: 400; }
+
+.field-row input,
+.field-row select {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid #d7ccc8;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: #ffffff;
+  color: #3c2e28;
+}
+.field-row input:focus,
+.field-row select:focus {
+  outline: none;
+  border-color: #8d6e63;
+  box-shadow: 0 0 0 2px rgba(141, 110, 99, 0.15);
+}
+
+/* ── Priority Buttons (High / Medium / Low) ──────────── */
+.priority-options {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  background: #efe9df;
+  padding: 3px;
+  border-radius: 8px;
+}
+.prio-btn {
+  flex: 1;
+  padding: 6px 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #5d4037;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.prio-btn.active.prio-high {
+  background: #b71c1c;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(183, 28, 28, 0.3);
+}
+.prio-btn.active.prio-med {
+  background: #d97706;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
+}
+.prio-btn.active.prio-low {
+  background: #2e7d32;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(46, 125, 50, 0.3);
+}
+
+/* ── Schedule Mode Toggle ───────────────────────────── */
+.mode-options {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  background: #efe9df;
+  padding: 3px;
+  border-radius: 8px;
+}
+.mode-btn {
+  flex: 1;
+  padding: 6px 6px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #5d4037;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.mode-btn.active {
+  background: #ffffff;
+  color: #6d4c41;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.time-input-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+.time-input-group input[type="time"] { flex: 1; }
+.btn-now {
+  padding: 6px 8px;
+  background: #efe9df;
+  color: #5d4037;
+  border: 1px solid #d7ccc8;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-now:hover { background: #d7ccc8; }
+
+.past-time-alert {
+  background: #ffebee;
+  border: 1px solid #ffcdd2;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 4px 0 10px;
+  font-size: 0.75rem;
+  color: #c62828;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.btn-fix-time {
+  align-self: flex-start;
+  padding: 4px 8px;
+  background: #c62828;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.constraints-section {
+  border: 1px solid #e7dfd5;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-top: 6px;
+}
+.constraints-section summary {
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #795548;
+  user-select: none;
+}
+
+/* ── Actions (Sticky Footer) ────────────────────────── */
+.editor-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #e7dfd5;
+  background: #fdfbf7;
+  flex-shrink: 0;
+}
+.btn-save {
+  flex: 1;
+  padding: 9px;
+  background: #5d4037;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-save:hover:not(:disabled) { background: #3e2723; }
+.btn-save:disabled { background: #bcaaa4; cursor: not-allowed; }
+
+.btn-cancel {
+  padding: 9px 14px;
+  background: #efe9df;
+  color: #5d4037;
+  border: 1px solid #d7ccc8;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-cancel:hover { background: #d7ccc8; }

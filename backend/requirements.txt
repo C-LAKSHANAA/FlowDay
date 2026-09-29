@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+ortools
+pydantic
+pytest
+scikit-learn
+joblib
+python-dotenv
+groq
