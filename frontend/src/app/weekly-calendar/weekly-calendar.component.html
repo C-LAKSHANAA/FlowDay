@@ -79,6 +79,7 @@
     <!-- Top Bar / Header -->
     <header class="app-header" (click)="$event.stopPropagation()">
       <div class="header-left">
+        <img src="assets/logo.svg" alt="FlowDay" class="app-logo" />
         <h1 *ngIf="week">Week View ({{ shortDate(week.week_start_date) }})</h1>
       </div>
 

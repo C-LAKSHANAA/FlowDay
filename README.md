@@ -4,6 +4,8 @@
 
 <div align="center">
 
+![FlowDay Logo](frontend/src/assets/logo.svg)
+
 [![GitHub Pages](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-00a8cc?style=for-the-badge&logo=github)](https://c-lakshanaa.github.io/FlowDay/)
 [![Backend API](https://img.shields.io/badge/API%20Docs-Render-46E3B7?style=for-the-badge&logo=render)](https://flowday-mhkf.onrender.com/docs)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776ab?style=for-the-badge&logo=python)](https://www.python.org/)

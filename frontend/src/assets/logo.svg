@@ -1,0 +1,59 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle (optional, can be removed) -->
+  <defs>
+    <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8d6e63;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5d4037;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff6f00;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main calendar grid -->
+  <g id="calendar">
+    <!-- Calendar frame -->
+    <rect x="30" y="45" width="110" height="100" rx="8" fill="none" stroke="url(#flowGradient)" stroke-width="3"/>
+    
+    <!-- Calendar header (days of week) -->
+    <line x1="30" y1="65" x2="140" y2="65" stroke="url(#flowGradient)" stroke-width="2"/>
+    
+    <!-- Week grid (3 rows of 7 days) -->
+    <!-- Row 1 -->
+    <line x1="51" y1="45" x2="51" y2="145" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
+    <line x1="72" y1="45" x2="72" y2="145" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
+    <line x1="93" y1="45" x2="93" y2="145" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
+    <line x1="114" y1="45" x2="114" y2="145" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
+    
+    <!-- Row separators -->
+    <line x1="30" y1="82" x2="140" y2="82" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
+    <line x1="30" y1="109" x2="140" y2="109" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
+    
+    <!-- Sample task blocks (representing scheduled tasks) -->
+    <!-- Task 1 (blue-ish, top-left) -->
+    <rect x="35" y="70" width="12" height="8" rx="2" fill="#ff9800" opacity="0.8"/>
+    
+    <!-- Task 2 (orange, middle) -->
+    <rect x="76" y="88" width="14" height="10" rx="2" fill="#ff6f00" opacity="0.9"/>
+    
+    <!-- Task 3 (top-right) -->
+    <rect x="118" y="75" width="12" height="7" rx="2" fill="#ff9800" opacity="0.7"/>
+  </g>
+
+  <!-- Flowing arrow (represents real-time reflow) -->
+  <g id="flowArrow">
+    <!-- Curved arrow path going right and down -->
+    <path d="M 155 60 Q 170 75 165 100" fill="none" stroke="url(#accentGradient)" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- Arrow head -->
+    <polygon points="165,100 172,98 170,108" fill="url(#accentGradient)"/>
+  </g>
+
+  <!-- Optional: Small circular indicator (represents real-time/active) -->
+  <circle cx="158" cy="50" r="6" fill="url(#accentGradient)" opacity="0.9"/>
+  <circle cx="158" cy="50" r="4" fill="none" stroke="url(#accentGradient)" stroke-width="1" opacity="0.6">
+    <animate attributeName="r" values="4;7" dur="1.5s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0.6;0" dur="1.5s" repeatCount="indefinite" />
+  </circle>
+</svg>

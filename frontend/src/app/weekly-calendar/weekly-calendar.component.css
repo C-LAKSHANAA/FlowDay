@@ -43,6 +43,13 @@
   justify-content: center;
   box-shadow: 0 4px 10px rgba(93, 64, 55, 0.25);
 }
+/* Alternative: Use SVG logo instead of emoji icon */
+.teams-logo-svg {
+  height: 42px;
+  width: 42px;
+  opacity: 0.95;
+  filter: drop-shadow(0 2px 4px rgba(93, 64, 55, 0.2));
+}
 .brand-text h2 {
   font-size: 1.15rem;
   font-weight: 800;
@@ -301,6 +308,18 @@
   font-size: 0.75rem;
   color: #796556;
   margin: 2px 0 0;
+}
+
+/* ── App Logo ───────────────────────────────────────────────── */
+.app-logo {
+  height: 40px;
+  width: 40px;
+  margin-right: 12px;
+  opacity: 0.95;
+  transition: opacity 0.2s;
+}
+.app-logo:hover {
+  opacity: 1;
 }
 
 .header-actions {
