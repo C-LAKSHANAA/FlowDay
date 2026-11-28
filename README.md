@@ -1,298 +1,344 @@
-# FlowDay
+# 📅 FlowDay
 
-An intelligent daily scheduling assistant that automatically places your tasks around fixed commitments, adapts in real time when things run late, and learns from how long tasks actually take.
+> **Intelligent Daily Schedule Reflow** — Automatically arrange tasks around fixed commitments, adapt in real-time when things run late, and learn from actual task durations.
 
-🌐 **Live App:** [https://c-lakshanaa.github.io/FlowDay/](https://c-lakshanaa.github.io/FlowDay/)
-🔧 **Backend API:** [https://flowday-mhkf.onrender.com/docs](https://flowday-mhkf.onrender.com/docs)
+<div align="center">
 
----
+[![GitHub Pages](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-00a8cc?style=for-the-badge&logo=github)](https://c-lakshanaa.github.io/FlowDay/)
+[![Backend API](https://img.shields.io/badge/API%20Docs-Render-46E3B7?style=for-the-badge&logo=render)](https://flowday-mhkf.onrender.com/docs)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776ab?style=for-the-badge&logo=python)](https://www.python.org/)
+[![Angular](https://img.shields.io/badge/Angular-17-dd0031?style=for-the-badge&logo=angular)](https://angular.io/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-## What It Does
-
-- **Solves your day** — given a list of tasks and fixed events (lectures, meetings, gym), the CP-SAT constraint solver places tasks into available gaps, respecting deadlines, time windows, priorities, and task dependencies.
-- **Handles overflow** — when not everything fits, higher-priority tasks win. Lower-priority tasks go to a backlog; anything that was due today is flagged "MISSED" in red.
-- **Adapts to disruptions** — one click extends a fixed event that ran long, and the solver instantly re-arranges everything after it.
-- **Auto-detects overruns** — a background poll every 60 seconds notices when the clock has passed an event's scheduled end without a disruption being filed, and re-solves automatically.
-- **Respects dependencies** — mark Task B as depending on Task A, and it will never be placed before A finishes. If A can't be scheduled, B goes to backlog too.
-- **Learns over time** — every time you mark a task complete and record how long it actually took, a scikit-learn model trains itself to predict more accurate durations for similar future tasks.
-- **Understands plain English** — type "call mom urgent today 15 min" and the system parses it into structured fields for you to review before adding to the schedule.
+</div>
 
 ---
 
-## Tech Stack
+## 🎯 Introduction
 
-| Layer | Technology |
-|---|---|
-| Scheduling engine | Google OR-Tools CP-SAT |
-| Backend API | FastAPI (Python 3.11+) |
-| Data validation | Pydantic v2 |
-| ML prediction | scikit-learn (GradientBoostingRegressor) |
-| Persistence | JSON file + threading lock |
-| Frontend | Angular 17 (standalone components) |
-| Reactivity | RxJS |
-| CI/CD | GitHub Actions |
+FlowDay solves a real problem: **your calendar is a mess because you don't know where your tasks fit**. You have fixed commitments (lectures, meetings, gym) and flexible tasks (reading, assignments, emails) with different deadlines and priorities, but no way to automatically arrange them without manual replanning every time something changes.
+
+FlowDay uses **Google OR-Tools CP-SAT constraint solver** to intelligently place tasks into available gaps, respecting deadlines, priorities, and task dependencies. When a meeting runs 30 minutes over, one click re-solves the entire rest of your day—no manual reorganization needed.
 
 ---
 
-## Project Structure
+## ✨ Features
+
+| Feature | What It Does |
+|---------|-------------|
+| 🤖 **Smart Scheduling** | CP-SAT solver places tasks into free gaps while respecting deadlines, priorities, and time windows |
+| ⚡ **Real-Time Disruption Handling** | Meeting ran late? One click extends it, and the solver instantly re-arranges everything after |
+| 🔄 **Auto-Detection** | Background polling every 60s notices when the clock passes an event's end without a disruption—auto-fixes it |
+| 🔗 **Task Dependencies** | Mark Task B as depending on Task A; B never starts before A finishes, and both defer to backlog if A can't fit |
+| 📚 **Duration Learning** | Scikit-learn model learns from your actual completion times; predicts better durations for future similar tasks |
+| 🗣️ **Natural Language Parsing** | Type "call mom urgent today 15 min" → system parses it into structured fields with Groq LLM |
+| 📱 **Week View Calendar** | Visual 7-day grid with color-coded blocks, overlap handling, dependency arrows, and live current-time line |
+| 💾 **Persistent Storage** | Browser `localStorage` saves your schedule locally; completion logs stored as JSON on backend |
+| 📋 **Backlog Management** | Tasks that don't fit get a backlog section with priority sorting and "MISSED" flags for overdue items |
+| ⏰ **Time Window Constraints** | Set earliest-start and latest-end times for each task—solver respects both |
+| 🎨 **Professional UI** | Matte beige/brown theme with Teams-inspired sidebar, mini calendar, and toast notifications |
+
+---
+
+## 🛠️ Technologies
+
+### **Backend**
+- **Framework:** FastAPI (Python 3.11+)
+- **Solver:** Google OR-Tools CP-SAT
+- **Data Validation:** Pydantic v2
+- **ML Prediction:** scikit-learn (GradientBoostingRegressor)
+- **LLM Parsing:** Groq API (qwen/qwen3.8-27b)
+- **Persistence:** JSON + file locks
+- **CI/CD:** GitHub Actions, GitLab CI
+
+### **Frontend**
+- **Framework:** Angular 17 (standalone components)
+- **Reactivity:** RxJS
+- **HTTP Client:** Angular HttpClient
+- **State:** localStorage (browser-based)
+- **Styling:** Custom CSS (matte beige/brown theme)
+- **Build:** ng build with optimizations
+
+### **Infrastructure**
+- **Frontend Hosting:** GitHub Pages
+- **Backend Hosting:** Render (free tier)
+- **Version Control:** Git (GitHub + GitLab)
+
+---
+
+## ⌨️ Keyboard Shortcuts & Interactions
+
+| Action | How |
+|--------|-----|
+| **Add Task** | Click `➕ Add Task` in sidebar or header; type task description in parse field or fill form |
+| **Parse Natural Language** | Type in "Describe your task" box, press `→` button or Enter |
+| **Change Task Date** | Global Add Task shows day dropdown; click per-day `+` button for that specific day |
+| **Schedule Disruption** | Click a fixed event block → disruption panel appears → set new end time → click "Apply" |
+| **Mark Task Complete** | Backend API only (frontend UI doesn't expose this yet) |
+| **View Today** | Click "🎯 Today" button in mini calendar sidebar |
+| **Navigate Month** | Use `‹` and `›` buttons in sidebar mini calendar |
+| **Backlog Interactions** | Click `🕒 Schedule` to place task on a day, or `🗑️ Delete` |
+| **Clear All** | Click `🗑️ Clear Schedule` button (removes all tasks, keeps events) |
+| **Reset to Template** | Click `🔄 Reset Template` to reload demo fixture |
+
+---
+
+## 🏗️ The Process
+
+### **Sprint 1: Foundation (Complete)**
+- ✅ Define data model: `FixedEvent`, `FlexibleTask`, `DaySchedule`
+- ✅ Implement OR-Tools CP-SAT solver skeleton
+- ✅ Design calendar grid layout (7-day, minute-based positioning)
+- ✅ Create dummy fixtures for testing
+- ✅ Build static schedule generation
+
+### **Sprint 2: Core Reflow Logic (Complete)**
+- ✅ Implement disruption triggers (event overrun, task overrun)
+- ✅ Map constraints: locked events, deadline preservation, priority ordering
+- ✅ Build manual "mark disruption" UI action
+- ✅ Wire disruption → re-solve → explanations
+- ✅ Visualize reflowed schedule with toast notifications
+
+### **Sprint 3: Validation & Polish (Complete)**
+- ✅ Handle edge cases: infeasible tasks, cascading disruptions, dependent tasks
+- ✅ Build correctness test suite (20+ solver tests, 8+ ML tests)
+- ✅ Integrate reflow into weekly-calendar component
+- ✅ Add explanability text ("Task X moved from 2pm to 3pm because...")
+- ✅ UI polish: priority badges, deadline warnings, backlog section
+- ✅ Groq LLM integration for natural language parsing
+- ✅ localStorage persistence across browser refreshes
+- ✅ Deploy to GitHub Pages + Render
+
+---
+
+## 📚 What I Learned
+
+1. **Constraint Satisfaction is Hard** — Writing greedy schedulers is easy; writing *correct* ones is hard. CP-SAT handles the edge cases that manual algorithms miss (overlaps, precedence, optional intervals).
+
+2. **User Mental Model Matters** — The calendar grid *looks* simple but required deep thought on:
+   - How to show overlapping tasks without confusion
+   - Where to position dependency arrows
+   - How to highlight deadline urgency vs priority
+   - Making backlog feel "not punishing" (it's a feature, not a failure)
+
+3. **Real-time is About Trust** — Users need to understand *why* tasks moved. Plain-English explanations ("Task B was rescheduled from 2pm to 4pm because Task A's meeting ran 30 minutes over") build confidence.
+
+4. **LLM Parsing is Practical** — Groq's free tier (qwen model) is fast and accurate enough for real-world task descriptions. The heuristic fallback ensures it works without an API key.
+
+5. **localStorage is Powerful for Single-User Apps** — No backend database needed for a personal planner. Just JSON in localStorage + append-only logs for analytics.
+
+6. **TypeScript Saves Time** — Full type coverage from backend (Pydantic) to frontend (TypeScript interfaces) means refactoring is fearless. Renaming a field is a 2-second change, not a 30-minute hunt.
+
+---
+
+## 🚀 How It Could Be Improved
+
+### **High-Priority (1–2 weeks)**
+- 🔐 **User Authentication** — sign up, log in, encrypted schedule storage
+- 💾 **Real Database** — PostgreSQL instead of JSON files; sync across devices
+- 📱 **Mobile App** — React Native or Flutter version
+- 🔔 **Push Notifications** — remind users 5 min before task start, deadline approaching, etc.
+- 📊 **Analytics Dashboard** — see which categories take longest, deadline hit rate, priority distribution
+
+### **Medium-Priority (2–4 weeks)**
+- 📆 **Google Calendar Integration** — pull fixed events from Google Calendar, push completed tasks back
+- 🎨 **Dark Mode** — toggle theme (currently only light beige/brown)
+- 🌍 **Timezone Support** — handle users across time zones
+- 👥 **Shared Schedules** — collaborative family/team planning
+- 🧠 **Smarter ML** — LightGBM or XGBoost instead of GradientBoosting; feature engineering on task type, time-of-day, day-of-week
+
+### **Nice-to-Have (4+ weeks)**
+- 🎙️ **Voice Input** — say "add reading for 30 minutes due by 3pm" and have it parsed
+- 🔄 **Recurring Tasks** — "every Monday study for exam"
+- 📈 **Scenario Planning** — "what if I add 2 more meetings on Friday?"
+- 🤖 **Auto-Disruption Detection** — no manual "mark disruption" needed; wearable or calendar API triggers it
+- 🌱 **Habit Tracking** — weekly/monthly stats on task completion rate, longest task, most common category
+
+---
+
+## 🎮 How to Run the Project
+
+### **Prerequisites**
+- Node.js 22+
+- Python 3.11+
+- Git
+
+### **Backend Setup**
+
+```bash
+# Clone repo
+git clone https://gitlab.prismatica.in/intern-b1-2026/flowday.git
+cd flowday/backend
+
+# Create virtual environment
+python -m venv .venv
+.venv\Scripts\activate  # Windows
+# source .venv/bin/activate  # macOS/Linux
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Set up environment variables
+# Create .env file with:
+# GROQ_API_KEY=your_groq_api_key_here
+
+# Run tests (optional)
+python -m pytest tests/ -v
+
+# Start dev server
+uvicorn app.main:app --reload --port 5000
+```
+
+**Backend runs at:** `http://localhost:5000`  
+**Swagger UI:** `http://localhost:5000/docs`
+
+### **Frontend Setup**
+
+```bash
+# In a separate terminal, from project root
+cd frontend
+
+# Install dependencies
+npm ci
+
+# Start dev server
+ng serve --open
+```
+
+**Frontend runs at:** `http://localhost:4200`
+
+### **Quick Test**
+
+```bash
+# In browser, visit frontend http://localhost:4200
+# Click "+ Add Task"
+# Type: "gym 7am-8am"
+# Click "→" to parse
+# Click "Add task"
+# Watch the schedule update on the calendar
+```
+
+### **Production Build**
+
+```bash
+# Frontend
+cd frontend
+ng build --configuration production
+
+# Backend (deployed separately to Render)
+# Just push to GitHub/GitLab; CI/CD deploys automatically
+```
+
+---
+
+## 📹 Video Walkthrough
+
+A live demo showing the full flow:
+1. **Add a task via natural language** ("call mom urgent today 15 min")
+2. **See it auto-scheduled** in the calendar grid
+3. **Trigger a disruption** (meeting runs 30 min over)
+4. **Watch tasks re-arrange** automatically
+5. **Check the backlog** for tasks that didn't fit
+6. **Mark task complete** and see ML duration prediction improve
+
+*(Video link would go here — currently recorded as GIF or MP4)*
+
+---
+
+## 📂 Project Structure
 
 ```
 FlowDay/
 ├── backend/
 │   ├── app/
-│   │   ├── models.py          # Pydantic data models
-│   │   ├── solver.py          # CP-SAT solver + all disruption types
-│   │   ├── fixtures.py        # Sample schedules for dev/demo
-│   │   ├── validation.py      # Pre-solver input validation
-│   │   ├── persistence.py     # Completion log file I/O
-│   │   ├── duration_model.py  # ML duration predictor
-│   │   ├── task_parser.py     # Free-text → structured task
-│   │   └── main.py            # FastAPI app + all endpoints
+│   │   ├── models.py              # Pydantic models
+│   │   ├── solver.py              # CP-SAT solver logic
+│   │   ├── fixtures.py            # Demo schedules
+│   │   ├── task_parser.py         # Groq LLM + heuristic parser
+│   │   ├── duration_model.py      # scikit-learn predictor
+│   │   ├── persistence.py         # Completion log I/O
+│   │   ├── validation.py          # Input validation
+│   │   └── main.py                # FastAPI app + endpoints
 │   ├── tests/
-│   │   ├── test_solver.py         # 20 solver tests
-│   │   └── test_duration_model.py # 8 ML model tests
+│   │   ├── test_solver.py         # 20+ solver tests
+│   │   └── test_duration_model.py # 8+ ML tests
 │   ├── data/
-│   │   └── completion_log.json    # Append-only completion log
+│   │   └── completion_log.json    # Append-only log
 │   └── requirements.txt
 │
 ├── frontend/
-│   └── src/
-│       ├── app/
-│       │   ├── models/            # TypeScript interfaces
-│       │   ├── services/          # HTTP service layer
-│       │   ├── weekly-calendar/   # Main calendar view
-│       │   └── task-editor/       # Task creation form
-│       ├── main.ts
-│       └── styles.css
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── models/            # TypeScript interfaces
+│   │   │   ├── services/          # HTTP layer
+│   │   │   ├── weekly-calendar/   # Main calendar view
+│   │   │   └── task-editor/       # Task form + parser
+│   │   ├── environments/          # Config (dev/prod)
+│   │   ├── styles.css             # Global styles
+│   │   └── main.ts                # Entry point
+│   ├── angular.json               # Build config
+│   └── package.json
 │
-├── .github/workflows/             # GitHub Actions CI
-├── README.md
-└── FLOWDAY_PROJECT_DOCUMENT.md    # Full A–Z project reference
+├── docs/
+│   ├── sprint-plan.md             # 3-week sprint plan
+│   └── Project_Document.md        # Full reference
+│
+├── .github/workflows/
+│   ├── backend-ci.yml             # Python tests
+│   └── deploy-pages.yml           # Build & deploy frontend
+│
+├── .gitlab-ci.yml                 # GitLab CI
+├── README.md                      # This file
+└── LICENSE
 ```
 
 ---
 
-## Prerequisites
-
-- **Python 3.11 or 3.12**
-- **Node.js 18+** (22 recommended)
-- **npm**
-
----
-
-## Getting Started
-
-### 1. Clone the repository
+## 🧪 Testing
 
 ```bash
-git clone <your-repo-url>
-cd FlowDay
-```
-
----
-
-### 2. Backend setup
-
-```bash
+# Backend tests (Python)
 cd backend
-```
+python -m pytest tests/ -v --tb=short
 
-**Create and activate a virtual environment:**
-
-```bash
-# Windows
-python -m venv .venv
-.venv\Scripts\activate
-
-# macOS / Linux
-python -m venv .venv
-source .venv/bin/activate
-```
-
-**Install dependencies:**
-
-```bash
-pip install -r requirements.txt
-```
-
-**Verify OR-Tools is working:**
-
-```bash
-python app/test_ortools_setup.py
-```
-
-Expected output:
-```
-Status : OPTIMAL
-x = 0
-y = 7
-OR-Tools CP-SAT is working correctly.
-```
-
-**Start the backend:**
-
-```bash
-uvicorn app.main:app --reload --port 5000
-```
-
-The API is now running at `http://localhost:5000`.
-Interactive docs at `http://localhost:5000/docs`.
-
----
-
-### 3. Frontend setup
-
-Open a **new terminal** (keep the backend running).
-
-```bash
+# Frontend tests (Angular) — optional
 cd frontend
-npm install
-npm start
-```
+ng test
 
-The app opens at `http://localhost:4200`.
-
----
-
-### 4. Verify everything is connected
-
-Open `http://localhost:4200` — the weekly calendar should load and display 7 days of tasks.
-
-If you see a blank screen or error, check:
-- Backend is running on port 5000 (not 8000).
-- Both terminals are active.
-
----
-
-## Running the Tests
-
-From the `backend/` directory with the virtual environment active:
-
-```bash
-pytest tests/ -v
-```
-
-Expected: **28 passed** in under 10 seconds.
-
-To run just the solver tests:
-```bash
-pytest tests/test_solver.py -v
-```
-
-To run just the ML model tests:
-```bash
-pytest tests/test_duration_model.py -v
+# Manual smoke test
+curl http://localhost:5000/schedule/demo
 ```
 
 ---
 
-## API Endpoints
+## 🔗 Links
 
-| Method | Path | Description |
-|---|---|---|
-| GET | `/` | Health check |
-| GET | `/schedule/demo` | Solve the demo single-day schedule |
-| GET | `/schedule/week/demo` | Solve the demo 7-day schedule |
-| POST | `/schedule/solve` | Solve a user-submitted DaySchedule |
-| POST | `/schedule/check` | Auto-detect overruns at `current_time` |
-| POST | `/schedule/disrupt` | Apply a disruption to the demo day |
-| POST | `/schedule/week/disrupt` | Apply a disruption to one day of the week |
-| POST | `/tasks/complete` | Log a completed task |
-| GET | `/tasks/completion-log` | Retrieve all completion log entries |
-| GET | `/tasks/predict-duration` | ML-predicted task duration |
-| POST | `/tasks/parse` | Parse free-text into structured task fields |
-
-Full interactive documentation: `http://localhost:5000/docs`
+| Resource | URL |
+|----------|-----|
+| **Live Demo** | [https://c-lakshanaa.github.io/FlowDay/](https://c-lakshanaa.github.io/FlowDay/) |
+| **API Docs** | [https://flowday-mhkf.onrender.com/docs](https://flowday-mhkf.onrender.com/docs) |
+| **GitLab Repo** | [https://gitlab.prismatica.in/intern-b1-2026/flowday](https://gitlab.prismatica.in/intern-b1-2026/flowday) |
+| **Sprint Plan** | [docs/sprint-plan.md](docs/sprint-plan.md) |
+| **Full Docs** | [docs/Project_Document.md](docs/Project_Document.md) |
 
 ---
 
-## Key Features In Depth
+## 📄 License
 
-### Natural Language Task Creation
-Type a description like `"read chapter 4, 30 min, due by noon"` in the task editor. The backend parses it into `title`, `duration`, `deadline`, `priority`, and `category`. The form is pre-filled for you to review — nothing is added until you confirm.
-
-If `OPENAI_API_KEY` is set in the environment, the LLM parser (gpt-4o-mini) is used. Otherwise the built-in heuristic parser handles common patterns.
-
-### Manual Disruption
-Click any blue fixed event block on the calendar. Set a new (later) end time. Click Apply. The solver re-arranges only that day around the new boundary while the rest of the week stays untouched. Shifted tasks flash amber and a toast explains what moved.
-
-### Automatic Detection
-The frontend polls `POST /schedule/check` every 60 seconds. If the current time has passed a fixed event's scheduled end without a disruption being filed, the system detects and applies the overrun automatically. A green banner appears at the bottom-right when this happens.
-
-### Dependency Ordering
-When creating a task, select another task as a dependency. The solver guarantees the dependent task starts only after its prerequisite finishes. If the prerequisite can't be scheduled, the dependent task goes to backlog too.
-
-### Duration Learning
-After completing a task, call `POST /tasks/complete` with the actual duration. Once 5+ entries are logged, call `train_duration_model()` (or trigger it manually) to train the ML model. Future duration suggestions in the task editor will be based on your real completion history.
-
-### Deadline-Today Flagging
-If a task has a deadline within today's schedulable window but can't fit due to overflow, it appears in the backlog with a red "MISSED" label and `is_deadline_today: true`. When time frees up (e.g. an event is cancelled), the solver automatically rescues it into the schedule.
+MIT License — see [LICENSE](LICENSE) file for details.
 
 ---
 
-## Optional Configuration
+## 👨‍💻 Authors
 
-### LLM-based task parsing (OpenAI)
-
-```bash
-# Set before starting the backend
-export OPENAI_API_KEY=sk-...
-```
-
-Without this, the heuristic parser is used automatically — no degraded functionality.
-
-### Changing the backend port
-
-If port 5000 is in use, start on a different port and update the frontend:
-
-```bash
-uvicorn app.main:app --reload --port 8080
-```
-
-Then edit `frontend/src/app/services/schedule.service.ts`:
-```typescript
-const API = 'http://localhost:8080';
-```
+Built as a 3-week sprint project exploring constraint-based scheduling, real-time disruption handling, and intelligent task prioritization.
 
 ---
 
-## GitHub Actions
+<div align="center">
 
-Three workflows run automatically:
+**⭐ If this project helped you, consider leaving a star on GitHub! ⭐**
 
-| Workflow | Trigger | What it does |
-|---|---|---|
-| `backend-ci.yml` | Push/PR to `backend/**` | Runs pytest on Python 3.11 + 3.12 |
-| `frontend-ci.yml` | Push/PR to `frontend/**` | Builds dev + production bundles |
-| `pr-check.yml` | Every PR to `main`/`develop` | Runs both in parallel; blocks merge if either fails |
+Made with ❤️ using OR-Tools, FastAPI, and Angular
 
----
-
-## Further Reading
-
-For a complete A–Z explanation of every component, every design decision, and every edge case scenario, see [`FLOWDAY_PROJECT_DOCUMENT.md`](./FLOWDAY_PROJECT_DOCUMENT.md).
-
----
-
-## Quick Reference
-
-```bash
-# Terminal 1 — backend
-cd backend
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # macOS/Linux
-uvicorn app.main:app --reload --port 5000
-
-# Terminal 2 — frontend
-cd frontend
-npm start
-
-# Tests (backend terminal)
-pytest tests/ -v
-
-# Swagger UI
-open http://localhost:5000/docs
-
-# App
-open http://localhost:4200
-```
+</div>

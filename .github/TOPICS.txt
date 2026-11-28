@@ -1,0 +1,11 @@
+scheduling
+constraint-solver
+task-management
+calendar
+or-tools
+fastapi
+angular
+optimization
+real-time
+machine-learning
+groq-api
