@@ -1,59 +1,65 @@
-<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background circle (optional, can be removed) -->
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#8d6e63;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#5d4037;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="primary" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#ff9800;stop-opacity:1" />
       <stop offset="100%" style="stop-color:#ff6f00;stop-opacity:1" />
     </linearGradient>
+    <linearGradient id="secondary" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#5d4037;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8d6e63;stop-opacity:1" />
+    </linearGradient>
   </defs>
 
-  <!-- Main calendar grid -->
-  <g id="calendar">
-    <!-- Calendar frame -->
-    <rect x="30" y="45" width="110" height="100" rx="8" fill="none" stroke="url(#flowGradient)" stroke-width="3"/>
+  <!-- Background -->
+  <rect width="256" height="256" fill="#ffffff" rx="60"/>
+
+  <!-- Main calendar circle background -->
+  <circle cx="128" cy="110" r="85" fill="url(#secondary)" opacity="0.1"/>
+
+  <!-- Calendar grid container -->
+  <g id="calendar" transform="translate(50, 40)">
+    <!-- Main frame -->
+    <rect x="0" y="0" width="156" height="140" rx="12" fill="none" stroke="url(#secondary)" stroke-width="4"/>
     
-    <!-- Calendar header (days of week) -->
-    <line x1="30" y1="65" x2="140" y2="65" stroke="url(#flowGradient)" stroke-width="2"/>
+    <!-- Header bar -->
+    <rect x="0" y="0" width="156" height="24" rx="12" fill="url(#secondary)" opacity="0.95"/>
+    <text x="78" y="16" font-size="10" font-weight="bold" fill="white" text-anchor="middle" font-family="Arial, sans-serif">SCHEDULE</text>
     
-    <!-- Week grid (3 rows of 7 days) -->
-    <!-- Row 1 -->
-    <line x1="51" y1="45" x2="51" y2="145" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
-    <line x1="72" y1="45" x2="72" y2="145" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
-    <line x1="93" y1="45" x2="93" y2="145" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
-    <line x1="114" y1="45" x2="114" y2="145" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
+    <!-- Grid lines (7 columns, 4 rows) -->
+    <line x1="22" y1="24" x2="22" y2="140" stroke="url(#secondary)" stroke-width="1" opacity="0.4"/>
+    <line x1="44" y1="24" x2="44" y2="140" stroke="url(#secondary)" stroke-width="1" opacity="0.4"/>
+    <line x1="66" y1="24" x2="66" y2="140" stroke="url(#secondary)" stroke-width="1" opacity="0.4"/>
+    <line x1="88" y1="24" x2="88" y2="140" stroke="url(#secondary)" stroke-width="1" opacity="0.4"/>
+    <line x1="110" y1="24" x2="110" y2="140" stroke="url(#secondary)" stroke-width="1" opacity="0.4"/>
+    <line x1="132" y1="24" x2="132" y2="140" stroke="url(#secondary)" stroke-width="1" opacity="0.4"/>
     
-    <!-- Row separators -->
-    <line x1="30" y1="82" x2="140" y2="82" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
-    <line x1="30" y1="109" x2="140" y2="109" stroke="url(#flowGradient)" stroke-width="1" opacity="0.3"/>
+    <line x1="0" y1="50" x2="156" y2="50" stroke="url(#secondary)" stroke-width="1" opacity="0.4"/>
+    <line x1="0" y1="76" x2="156" y2="76" stroke="url(#secondary)" stroke-width="1" opacity="0.4"/>
+    <line x1="0" y1="102" x2="156" y2="102" stroke="url(#secondary)" stroke-width="1" opacity="0.4"/>
     
-    <!-- Sample task blocks (representing scheduled tasks) -->
-    <!-- Task 1 (blue-ish, top-left) -->
-    <rect x="35" y="70" width="12" height="8" rx="2" fill="#ff9800" opacity="0.8"/>
-    
-    <!-- Task 2 (orange, middle) -->
-    <rect x="76" y="88" width="14" height="10" rx="2" fill="#ff6f00" opacity="0.9"/>
-    
-    <!-- Task 3 (top-right) -->
-    <rect x="118" y="75" width="12" height="7" rx="2" fill="#ff9800" opacity="0.7"/>
+    <!-- Task blocks (colorful, staggered) -->
+    <rect x="6" y="32" width="14" height="14" rx="2" fill="url(#primary)" opacity="0.9"/>
+    <rect x="52" y="58" width="16" height="12" rx="2" fill="url(#primary)" opacity="0.8"/>
+    <rect x="98" y="38" width="12" height="10" rx="2" fill="url(#primary)" opacity="0.85"/>
+    <rect x="128" y="68" width="18" height="14" rx="2" fill="url(#primary)" opacity="0.9"/>
+    <rect x="26" y="85" width="13" height="11" rx="2" fill="url(#primary)" opacity="0.75"/>
   </g>
 
-  <!-- Flowing arrow (represents real-time reflow) -->
-  <g id="flowArrow">
-    <!-- Curved arrow path going right and down -->
-    <path d="M 155 60 Q 170 75 165 100" fill="none" stroke="url(#accentGradient)" stroke-width="3" stroke-linecap="round"/>
-    
+  <!-- Right-side: flowing arrow (represents reflow/real-time) -->
+  <g id="reflow" transform="translate(160, 80)">
+    <!-- Curved arrow -->
+    <path d="M 20 10 Q 35 20 30 50" fill="none" stroke="url(#primary)" stroke-width="5" stroke-linecap="round"/>
     <!-- Arrow head -->
-    <polygon points="165,100 172,98 170,108" fill="url(#accentGradient)"/>
+    <polygon points="30,50 25,40 36,42" fill="url(#primary)"/>
   </g>
 
-  <!-- Optional: Small circular indicator (represents real-time/active) -->
-  <circle cx="158" cy="50" r="6" fill="url(#accentGradient)" opacity="0.9"/>
-  <circle cx="158" cy="50" r="4" fill="none" stroke="url(#accentGradient)" stroke-width="1" opacity="0.6">
-    <animate attributeName="r" values="4;7" dur="1.5s" repeatCount="indefinite" />
-    <animate attributeName="opacity" values="0.6;0" dur="1.5s" repeatCount="indefinite" />
+  <!-- Pulsing dot (live indicator) -->
+  <circle cx="200" cy="70" r="8" fill="url(#primary)"/>
+  <circle cx="200" cy="70" r="6" fill="none" stroke="url(#primary)" stroke-width="2" opacity="0.7">
+    <animate attributeName="r" values="6;12" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;0" dur="2s" repeatCount="indefinite"/>
   </circle>
+
+  <!-- Bottom accent line -->
+  <line x1="30" y1="220" x2="226" y2="220" stroke="url(#primary)" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
 </svg>
