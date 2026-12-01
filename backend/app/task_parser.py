@@ -64,9 +64,12 @@ Return ONLY these fields (use null for anything you cannot confidently infer):
 }
 
 Rules:
-- Convert times to minutes-since-midnight. 9am=540, 3pm=900, 11pm=1380.
+- Convert times to minutes-since-midnight. Examples:
+  * 9:00 AM = 540 minutes
+  * 2:30 PM = 870 minutes (14:30 in 24h)
+  * 5:30 PM = 1050 minutes (17:30 in 24h)
 - "today" means deadline=end of day (1380). "tomorrow" → null (no same-day deadline).
-- "urgent" or "asap" → priority 9. "important" → 7. "low" → 3. Default → null.
+- "urgent" or "asap" → priority 9. "critical" or "emergency" → 10. "important" → 7. "low" → 3. Default → null.
 - Duration: "30 min"→30, "1 hour"→60, "1.5h"→90. If unclear → null.
 - Output ONLY the JSON object, nothing else.
 """
@@ -120,7 +123,7 @@ def _heuristic_parse(text: str) -> dict[str, Any]:
     # ── Duration (only if not already set by range) ─────────────────────
     if result["duration"] is None:
         dur_match = re.search(
-            r"(\d+(?:\.\d+)?)\s*(?:hour|hr|h)\b|(\d+)\s*(?:min(?:ute)?s?)\b",
+            r"(\d+(?:\.\d+)?)\s*(?:hours?|hr|h)\b|(\d+)\s*(?:min(?:ute)?s?)\b",
             lower,
         )
         if dur_match:
@@ -190,8 +193,46 @@ def _heuristic_parse(text: str) -> dict[str, Any]:
             break
 
     # ── Title (strip the extractable parts, use remainder as title) ──────
-    # Simple approach: use the full text trimmed to 80 chars as title
-    result["title"] = t[:80] if t else None
+    # Remove extracted patterns from the original text to get a cleaner title
+    cleaned = t
+    
+    # Remove time ranges
+    cleaned = re.sub(
+        r"(?:from\s+)?\d{1,2}(?::\d{2})?\s*(?:am|pm)?\s*(?:to|-)\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)",
+        "",
+        cleaned,
+        flags=re.IGNORECASE
+    )
+    
+    # Remove deadline/time expressions
+    cleaned = re.sub(
+        r"(?:by|before|due|at)\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)?",
+        "",
+        cleaned,
+        flags=re.IGNORECASE
+    )
+    
+    # Remove duration expressions
+    cleaned = re.sub(
+        r"\d+(?:\.\d+)?\s*(?:hours?|hr|h|min(?:ute)?s?)\b",
+        "",
+        cleaned,
+        flags=re.IGNORECASE
+    )
+    
+    # Remove priority keywords
+    priority_keywords = "|".join(priority_map.keys())
+    cleaned = re.sub(
+        f"\\b({priority_keywords})\\b",
+        "",
+        cleaned,
+        flags=re.IGNORECASE
+    )
+    
+    # Normalize whitespace and trim
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    
+    result["title"] = cleaned if cleaned else t[:80]
 
     return result
 
